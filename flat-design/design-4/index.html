@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solo — Panduan Singkat Kota Surakarta</title>
+    <meta
+      name="description"
+      content="Informasi singkat tentang Kota Solo (Surakarta), Jawa Tengah — wisata, budaya, kuliner, dan informasi praktis."
+    />
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ========== Color / Theme (BLUE) ========== */
+      :root {
+        --blue-900: #032b57;
+        --blue-700: #0b4a86;
+        --blue-500: #2b7bb9;
+        --blue-300: #7fb1dd;
+        --blue-100: #eaf5ff;
+
+        --surface: #ffffff;
+        --muted: #6b7280;
+        --placeholder: #d1d5db; /* abu-abu untuk area gambar */
+
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 22px;
+
+        --gap-xs: 8px;
+        --gap-sm: 12px;
+        --gap-md: 20px;
+        --gap-lg: 32px;
+
+        --max-w: 1200px;
+      }
+
+      /* ========== Reset & Base ========== */
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        color: var(--blue-900);
+        background: linear-gradient(180deg, var(--blue-100), #ffffff 30%);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+      }
+
+      /* ========== Layout container ========== */
+      .wrap {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ========== Header / Nav ========== */
+      header.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(11, 74, 134, 0.06);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--gap-md);
+        padding: 14px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        color: var(--blue-700);
+      }
+      .brand .mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        box-shadow: 0 6px 18px rgba(43, 123, 185, 0.18);
+      }
+      nav.primary {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      nav.primary a {
+        padding: 8px 10px;
+        border-radius: 8px;
+        color: var(--blue-900);
+        font-weight: 600;
+        font-size: 15px;
+      }
+      nav.primary a:hover {
+        background: var(--blue-100);
+        color: var(--blue-700);
+      }
+
+      /* mobile menu */
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(11, 74, 134, 0.08);
+        padding: 8px;
+        border-radius: 10px;
+        color: var(--blue-700);
+      }
+
+      /* ========== Hero ========== */
+      .hero {
+        padding: 44px 0 28px;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        gap: 28px;
+        align-items: center;
+      }
+      .hero-left h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 4vw, 44px);
+        color: var(--blue-900);
+        line-height: 1.05;
+      }
+      .hero-left p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 680px;
+      }
+      .cta-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--blue-500), var(--blue-700));
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(11, 74, 134, 0.12);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--blue-700);
+        border: 1px solid rgba(11, 74, 134, 0.08);
+      }
+
+      /* hero visual (placeholder for image) */
+      .hero-card {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--placeholder); /* TANDA: area gambar, ubah nanti */
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue-700);
+        font-weight: 700;
+        box-shadow: 0 12px 30px rgba(11, 74, 134, 0.08);
+      }
+
+      /* ========== Main sections ========== */
+      main[role="main"] {
+        padding: 28px 0 60px;
+      }
+
+      section.block {
+        padding: 36px 0;
+      }
+
+      .section-head {
+        text-align: center;
+        margin-bottom: 18px;
+      }
+      .section-kicker {
+        display: inline-block;
+        padding: 6px 12px;
+        background: var(--blue-100);
+        color: var(--blue-700);
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+      .section-title {
+        margin: 12px 0 8px;
+        color: var(--blue-900);
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .section-desc {
+        color: var(--muted);
+        max-width: 760px;
+        margin: 0 auto;
+        font-size: 15px;
+      }
+
+      /* two-column card list (Destinasi) */
+      .grid-places {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .place {
+        background: var(--surface);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(11, 74, 134, 0.06);
+        display: flex;
+        gap: 14px;
+        padding: 14px;
+        align-items: flex-start;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .place:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(43, 123, 185, 0.06);
+      }
+      .place .thumb {
+        width: 140px;
+        min-width: 140px;
+        height: 100px;
+        border-radius: 10px;
+        background: var(--placeholder); /* TANDA: area gambar */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue-700);
+        font-weight: 700;
+      }
+      .place h4 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        color: var(--blue-700);
+      }
+      .place p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* about article (semantic example) */
+      article.profile {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+        align-items: start;
+        margin-top: 18px;
+      }
+      .profile .profile-photo {
+        background: var(--placeholder); /* TANDA: area gambar */
+        min-height: 220px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue-700);
+        font-weight: 700;
+      }
+      .profile .profile-body p {
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      /* aside (informasi cepat) */
+      aside.panel {
+        background: linear-gradient(180deg, #f7fbff, #ffffff);
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid rgba(11, 74, 134, 0.04);
+      }
+      .facts {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .fact {
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-width: 120px;
+        border: 1px solid rgba(11, 74, 134, 0.04);
+        text-align: center;
+      }
+      .fact strong {
+        display: block;
+        color: var(--blue-700);
+        font-size: 18px;
+      }
+
+      /* gallery grid */
+      .gallery {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .gallery .slot {
+        height: 140px;
+        border-radius: 10px;
+        background: var(--placeholder); /* TANDA: area gambar */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue-700);
+        font-weight: 700;
+      }
+      .gallery .slot.big {
+        grid-column: span 2;
+        grid-row: span 2;
+        height: 300px;
+      }
+
+      /* gastronomy (cards) */
+      .food-row {
+        margin-top: 14px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .food {
+        flex: 1 1 220px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px;
+        border: 1px solid rgba(11, 74, 134, 0.04);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .food .pic {
+        width: 84px;
+        height: 64px;
+        border-radius: 10px;
+        background: var(--placeholder);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue-700);
+      }
+
+      /* footer */
+      footer.site-footer {
+        background: var(--blue-900);
+        color: #fff;
+        padding: 28px 0;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 20px;
+        align-items: start;
+      }
+      .footer-grid a {
+        color: #dbefff;
+        text-decoration: none;
+      }
+      .copyright {
+        opacity: 0.85;
+        font-size: 14px;
+        margin-top: 12px;
+      }
+
+      /* small screens */
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        nav.primary {
+          display: none;
+        }
+        .menu-toggle {
+          display: inline-block;
+        }
+        .grid-places {
+          grid-template-columns: 1fr;
+        }
+        article.profile {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 420px) {
+        .brand span {
+          display: none;
+        }
+        .place .thumb {
+          width: 110px;
+          min-width: 110px;
+        }
+      }
+
+      /* subtle reveal animation (different from reference) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px) scale(0.997);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER (semantic) -->
+    <header class="site-header" role="banner">
+      <div class="wrap bar">
+        <div class="brand" aria-label="Brand Surakarta">
+          <div class="mark" aria-hidden>SO</div>
+          <span>Surakarta</span>
+        </div>
+
+        <nav class="primary" role="navigation" aria-label="Navigasi utama">
+          <a href="#home">Beranda</a>
+          <a href="#about">Tentang</a>
+          <a href="#places">Destinasi</a>
+          <a href="#culture">Budaya</a>
+          <a href="#food">Kuliner</a>
+          <a href="#gallery">Galeri</a>
+        </nav>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="home" role="main">
+      <section class="hero wrap" aria-labelledby="heroTitle">
+        <div class="hero-inner">
+          <div class="hero-left">
+            <h1 id="heroTitle">Solo — Pesona Budaya Jawa di Tengah Pulau</h1>
+            <p>
+              Surakarta (Solo) adalah pusat kebudayaan Jawa di Jawa Tengah.
+              Halaman ini memberi ringkasan tujuan wisata, kebudayaan, kuliner,
+              dan informasi penting bila Anda ingin mengunjungi kota ini.
+            </p>
+            <div class="cta-group">
+              <a class="btn btn-primary" href="#places">Lihat Destinasi</a>
+              <a class="btn btn-outline" href="#about">Lebih Lanjut</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Gambar utama - ubah nanti">
+            <!-- TANDA: area gambar utama, bg abu-abu (placeholder) -->
+            [GAMBAR UTAMA — UBah di sini]
+          </aside>
+        </div>
+      </section>
+
+      <!-- ABOUT (semantic article) -->
+      <section class="block wrap" id="about" aria-labelledby="aboutTitle">
+        <header class="section-head">
+          <div class="section-kicker">Profil</div>
+          <h2 class="section-title" id="aboutTitle">
+            Mengenal Singkat Kota Solo
+          </h2>
+          <p class="section-desc">
+            Ringkasan singkat mengenai sejarah singkat, keraton, batik, dan
+            karakter kota Surakarta.
+          </p>
+        </header>
+
+        <article class="profile reveal" aria-labelledby="profileHeading">
+          <div class="profile-body">
+            <h3 id="profileHeading">Sejarah & Budaya</h3>
+            <p>
+              Solo memiliki dua keraton utama yang menjadi pusat kebudayaan dan
+              tradisi Jawa. Kota ini juga terkenal sebagai pusat produksi batik
+              tulis dan berbagai pertunjukan seni tradisional, seperti wayang
+              kulit dan tari klasik.
+            </p>
+            <p>
+              Kehangatan masyarakat dan ragam kuliner menjadikan Solo salah satu
+              tujuan wisata budaya yang populer di Indonesia.
+            </p>
+
+            <div>
+              <strong>Fakta singkat:</strong>
+              <div class="facts" role="list">
+                <div class="fact" role="listitem">
+                  <strong>500+</strong><span> Tahun (asal-usul)</span>
+                </div>
+                <div class="fact" role="listitem">
+                  <strong>50+</strong><span> Destinasi menarik</span>
+                </div>
+                <div class="fact" role="listitem">
+                  <strong>100+</strong><span> Makanan khas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-photo" aria-hidden>
+            <!-- TANDA: gambar profil / panorama kota -->
+            [GAMBAR - Panorama Solo]
+          </div>
+        </article>
+      </section>
+
+      <!-- PLACES / Destinasi -->
+      <section class="block wrap" id="places" aria-labelledby="placesTitle">
+        <div class="section-head">
+          <div class="section-kicker">Wisata</div>
+          <h2 class="section-title" id="placesTitle">
+            Destinasi Populer di Solo
+          </h2>
+          <p class="section-desc">
+            Beberapa tempat yang sering dikunjungi wisatawan ketika ke Solo.
+          </p>
+        </div>
+
+        <div class="grid-places">
+          <article class="place reveal" aria-labelledby="p1">
+            <div class="thumb" aria-hidden>[GAMBAR]</div>
+            <div>
+              <h4 id="p1">Keraton Kasunanan</h4>
+              <p>Istana tradisional pusat upacara dan koleksi sejarah.</p>
+            </div>
+          </article>
+
+          <article class="place reveal" aria-labelledby="p2">
+            <div class="thumb" aria-hidden>[GAMBAR]</div>
+            <div>
+              <h4 id="p2">Pura Mangkunegaran</h4>
+              <p>Arsitektur Jawa yang indah dan museum batik.</p>
+            </div>
+          </article>
+
+          <article class="place reveal" aria-labelledby="p3">
+            <div class="thumb" aria-hidden>[GAMBAR]</div>
+            <div>
+              <h4 id="p3">Pasar Klewer</h4>
+              <p>Pusat batik dan tekstil tradisional.</p>
+            </div>
+          </article>
+
+          <article class="place reveal" aria-labelledby="p4">
+            <div class="thumb" aria-hidden>[GAMBAR]</div>
+            <div>
+              <h4 id="p4">Taman Balekambang</h4>
+              <p>Taman rekreasi dengan danau dan panggung pertunjukan.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CULTURE / Budaya -->
+      <section class="block wrap" id="culture" aria-labelledby="cultureTitle">
+        <div class="section-head">
+          <div class="section-kicker">Budaya</div>
+          <h2 class="section-title" id="cultureTitle">
+            Warisan Kebudayaan Solo
+          </h2>
+          <p class="section-desc">
+            Wayang, tari klasik, dan batik sebagai pilar budaya lokal.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 14px;
+          "
+        >
+          <article
+            class="panel reveal"
+            style="padding: 16px; border-radius: 12px"
+          >
+            <div
+              style="
+                height: 120px;
+                border-radius: 10px;
+                background: var(--placeholder);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--blue-700);
+                font-weight: 700;
+              "
+            >
+              [GAMBAR - Wayang]
+            </div>
+            <h4 style="margin: 12px 0 6px; color: var(--blue-700)">
+              Wayang Kulit
+            </h4>
+            <p style="margin: 0; color: var(--muted)">
+              Pertunjukan tradisional yang kaya makna dan cerita.
+            </p>
+          </article>
+
+          <article
+            class="panel reveal"
+            style="padding: 16px; border-radius: 12px"
+          >
+            <div
+              style="
+                height: 120px;
+                border-radius: 10px;
+                background: var(--placeholder);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--blue-700);
+                font-weight: 700;
+              "
+            >
+              [GAMBAR - Tari]
+            </div>
+            <h4 style="margin: 12px 0 6px; color: var(--blue-700)">
+              Tari Klasik
+            </h4>
+            <p style="margin: 0; color: var(--muted)">
+              Bedhaya, Srimpi, Gambyong — pembelajaran tarian tradisi.
+            </p>
+          </article>
+
+          <article
+            class="panel reveal"
+            style="padding: 16px; border-radius: 12px"
+          >
+            <div
+              style="
+                height: 120px;
+                border-radius: 10px;
+                background: var(--placeholder);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--blue-700);
+                font-weight: 700;
+              "
+            >
+              [GAMBAR - Batik]
+            </div>
+            <h4 style="margin: 12px 0 6px; color: var(--blue-700)">
+              Batik Solo
+            </h4>
+            <p style="margin: 0; color: var(--muted)">
+              Motif khas dan teknik batik tulis tradisional.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- GASTRONOMY -->
+      <section class="block wrap" id="food" aria-labelledby="foodTitle">
+        <div class="section-head">
+          <div class="section-kicker">Kuliner</div>
+          <h2 class="section-title" id="foodTitle">Cicipi Rasa Khas Solo</h2>
+          <p class="section-desc">
+            Beberapa makanan tradisional yang wajib dicoba.
+          </p>
+        </div>
+
+        <div class="food-row reveal">
+          <div class="food">
+            <div class="pic" aria-hidden>[GAMBAR]</div>
+            <div>
+              <strong>Nasi Liwet</strong>
+              <div style="color: var(--muted); font-size: 13px">
+                Hidangan nasi gurih khas Solo.
+              </div>
+            </div>
+          </div>
+
+          <div class="food">
+            <div class="pic" aria-hidden>[GAMBAR]</div>
+            <div>
+              <strong>Sate Buntel</strong>
+              <div style="color: var(--muted); font-size: 13px">
+                Sate daging dengan cita rasa khas.
+              </div>
+            </div>
+          </div>
+
+          <div class="food">
+            <div class="pic" aria-hidden>[GAMBAR]</div>
+            <div>
+              <strong>Serabi Notosuman</strong>
+              <div style="color: var(--muted); font-size: 13px">
+                Pancake tradisional manis & gurih.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="block wrap" id="gallery" aria-labelledby="galleryTitle">
+        <div class="section-head">
+          <div class="section-kicker">Galeri</div>
+          <h2 class="section-title" id="galleryTitle">Sekilas Foto Solo</h2>
+          <p class="section-desc">
+            Placeholder gambar diwarnai abu-abu — silakan ganti dengan foto
+            Anda.
+          </p>
+        </div>
+
+        <div class="gallery reveal" aria-hidden>
+          <div class="slot big">[GAMBAR - Panorama Udara]</div>
+          <div class="slot">[GAMBAR]</div>
+          <div class="slot">[GAMBAR]</div>
+          <div class="slot">[GAMBAR]</div>
+          <div class="slot">[GAMBAR]</div>
+          <div class="slot">[GAMBAR]</div>
+        </div>
+      </section>
+
+      <!-- ASIDE: informasi praktis -->
+      <aside class="wrap" style="margin-top: 24px">
+        <div
+          class="panel reveal"
+          style="
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 16px;
+            align-items: start;
+          "
+        >
+          <div>
+            <h3 style="margin-top: 0; color: var(--blue-700)">
+              Informasi Praktis
+            </h3>
+            <p style="color: var(--muted)">
+              Ringkasan transportasi, cuaca, dan akomodasi singkat untuk
+              perencanaan kunjungan.
+            </p>
+
+            <ul
+              style="color: var(--muted); margin-top: 8px; padding-left: 18px"
+            >
+              <li>Bandara: Adi Soemarmo — ±12 km dari pusat kota</li>
+              <li>Stasiun utama: Solo Balapan</li>
+              <li>Suhu: rata-rata 26–32°C</li>
+            </ul>
+          </div>
+
+          <div class="panel" style="padding: 12px">
+            <h4 style="margin: 0 0 8px; color: var(--blue-700)">
+              Jam Operasional
+            </h4>
+            <div style="color: var(--muted)">
+              Kebanyakan tempat wisata buka 08:00 — 17:00. Pasar malam & kuliner
+              buka lebih larut.
+            </div>
+
+            <div style="margin-top: 12px">
+              <a class="btn btn-primary" href="#places">Rencana Kunjungan</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="wrap footer-grid">
+        <div>
+          <strong style="font-size: 18px">Surakarta (Solo)</strong>
+          <p style="margin: 6px 0 0; color: rgba(255, 255, 255, 0.9)">
+            Sumber informasi singkat tentang kota budaya Jawa Tengah.
+          </p>
+
+          <nav style="margin-top: 12px">
+            <a href="#home">Beranda</a> · <a href="#places">Destinasi</a> ·
+            <a href="#food">Kuliner</a> ·
+            <a href="#gallery">Galeri</a>
+          </nav>
+
+          <div class="copyright">
+            © <span id="yr"></span> Surakarta — Semua hak cipta dilindungi.
+          </div>
+        </div>
+
+        <div>
+          <div
+            style="
+              background: linear-gradient(
+                90deg,
+                var(--blue-500),
+                var(--blue-700)
+              );
+              padding: 12px;
+              border-radius: 8px;
+              color: #fff;
+              font-weight: 700;
+            "
+          >
+            Kontak & Dukungan
+          </div>
+
+          <div style="margin-top: 12px; color: rgba(255, 255, 255, 0.9)">
+            <div>📧 info@solo.example</div>
+            <div>📞 (0271) 123456</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========== JavaScript (menu, reveal, small enhancements) ========== -->
+    <script>
+      // small helper to toggle mobile menu (kept minimal & different naming)
+      (function () {
+        const toggle = document.getElementById("menuToggle");
+        let menuOpen = false;
+        toggle &&
+          toggle.addEventListener("click", () => {
+            menuOpen = !menuOpen;
+            toggle.setAttribute("aria-expanded", String(menuOpen));
+            // simple accessible fallback: scroll to top or open nav in future
+            if (menuOpen) {
+              // show a tiny toast using console (placeholder for mobile nav)
+              console.log("Menu mobile: (navigasi akan ditambahkan)");
+            }
+          });
+      })();
+
+      // set copyright year
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // intersection reveal (different config than your reference)
+      (function () {
+        const items = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          items.forEach((i) => i.classList.add("visible"));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -60px 0px" }
+        );
+        items.forEach((i) => obs.observe(i));
+      })();
+
+      // accessibility: smooth focus outline for keyboard users
+      (function () {
+        const body = document.body;
+        function handleFirstTab(e) {
+          if (e.key === "Tab") {
+            body.classList.add("show-focus");
+            window.removeEventListener("keydown", handleFirstTab);
+          }
+        }
+        window.addEventListener("keydown", handleFirstTab);
+      })();
+
+      // console friendly welcome message
+      console.log(
+        "%cSelamat datang di halaman informatif Kota Solo (Surakarta)!",
+        "color: #0b4a86; font-weight:700; font-size:14px"
+      );
+    </script>
+  </body>
+</html>

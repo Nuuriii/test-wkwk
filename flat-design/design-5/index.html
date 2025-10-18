@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solo — Kota Budaya Jawa Tengah</title>
+    <meta
+      name="description"
+      content="Informasi lengkap tentang Kota Solo (Surakarta): destinasi wisata, warisan budaya, kuliner khas, dan panduan praktis."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== SISTEM WARNA (BIRU UNIK) ========== */
+      :root {
+        --biru-tua: #0d3b66;
+        --biru-tengah: #1a659e;
+        --biru-muda: #3d9ed8;
+        --biru-pastel: #e0f2fe;
+        --abu-gambar: #d1d5db; /* TANDA: area gambar */
+        --putih: #ffffff;
+        --abu-tulisan: #4b5563;
+      }
+
+      /* ========== RESET DASAR ========== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          to bottom,
+          var(--biru-pastel),
+          var(--putih) 25%
+        );
+        color: var(--abu-tulisan);
+        line-height: 1.6;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ========== KONTAINER UTAMA ========== */
+      .container {
+        width: min(90%, 1200px);
+        margin-inline: auto;
+        padding-block: 2rem;
+      }
+
+      /* ========== HEADER ========== */
+      header {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 15px rgba(13, 59, 102, 0.08);
+      }
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--biru-tengah);
+      }
+      .logo-icon {
+        background: linear-gradient(
+          135deg,
+          var(--biru-tengah),
+          var(--biru-tua)
+        );
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: grid;
+        place-content: center;
+        color: white;
+      }
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+      }
+      nav a {
+        font-weight: 600;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+      nav a:hover {
+        background: var(--biru-pastel);
+        color: var(--biru-tengah);
+      }
+
+      /* ========== HERO ========== */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        margin-top: 4rem;
+      }
+      .hero-text h1 {
+        font-size: 2.8rem;
+        line-height: 1.1;
+        color: var(--biru-tua);
+        margin-bottom: 1rem;
+      }
+      .hero-text p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        max-width: 500px;
+      }
+      .hero-image {
+        background: var(--abu-gambar); /* TANDA: area gambar utama */
+        height: 400px;
+        border-radius: 20px;
+        display: grid;
+        place-content: center;
+        color: var(--biru-tengah);
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(13, 59, 102, 0.1);
+      }
+
+      /* ========== TOMBOL ========== */
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 1.8rem;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--biru-tengah), var(--biru-tua));
+        color: white;
+        box-shadow: 0 5px 20px rgba(26, 101, 158, 0.3);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(26, 101, 158, 0.4);
+      }
+
+      /* ========== SECTION ========== */
+      section {
+        padding: 4rem 0;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .section-header h2 {
+        font-size: 2.2rem;
+        color: var(--biru-tua);
+        margin-bottom: 0.5rem;
+      }
+      .section-header p {
+        color: var(--abu-tulisan);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* ========== TENTANG KOTA (ARTICLE) ========== */
+      article.tentang {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+      }
+      .foto-tentang {
+        background: var(--abu-gambar); /* TANDA: area gambar */
+        height: 350px;
+        border-radius: 16px;
+        display: grid;
+        place-content: center;
+        color: var(--biru-tengah);
+        font-weight: 700;
+      }
+      .konten-tentang h3 {
+        font-size: 1.8rem;
+        color: var(--biru-tengah);
+        margin-bottom: 1.5rem;
+      }
+      .konten-tentang p {
+        margin-bottom: 1.2rem;
+      }
+      .fakta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 2rem;
+      }
+      .kartu-fakta {
+        background: var(--putih);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(13, 59, 102, 0.08);
+      }
+      .kartu-fakta h4 {
+        font-size: 2rem;
+        color: var(--biru-tengah);
+        margin-bottom: 0.5rem;
+      }
+
+      /* ========== DESTINASI ========== */
+      .grid-destinasi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .kartu-destinasi {
+        background: var(--putih);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(13, 59, 102, 0.12);
+        transition: transform 0.4s ease;
+      }
+      .kartu-destinasi:hover {
+        transform: translateY(-10px);
+      }
+      .gambar-destinasi {
+        background: var(--abu-gambar); /* TANDA: area gambar */
+        height: 200px;
+        display: grid;
+        place-content: center;
+        color: var(--biru-tengah);
+        font-weight: 700;
+      }
+      .deskripsi-destinasi {
+        padding: 1.5rem;
+      }
+      .deskripsi-destinasi h3 {
+        color: var(--biru-tengah);
+        margin-bottom: 0.8rem;
+      }
+
+      /* ========== ASIDE INFORMASI ========== */
+      aside.informasi {
+        background: linear-gradient(
+          135deg,
+          var(--biru-muda),
+          var(--biru-tengah)
+        );
+        color: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin: 3rem 0;
+      }
+      .konten-informasi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+      .item-info h3 {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      .item-info h3::before {
+        content: "📍";
+        font-size: 1.5rem;
+      }
+
+      /* ========== GALLERY ========== */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+      .slot-gambar {
+        background: var(--abu-gambar); /* TANDA: area gambar */
+        height: 180px;
+        border-radius: 12px;
+        display: grid;
+        place-content: center;
+        color: var(--biru-tengah);
+        font-weight: 700;
+      }
+      .slot-gambar.utama {
+        grid-column: span 2;
+        grid-row: span 2;
+        height: 380px;
+      }
+
+      /* ========== FOOTER ========== */
+      footer {
+        background: var(--biru-tua);
+        color: white;
+        padding: 3rem 0 2rem;
+      }
+      .footer-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 2rem;
+      }
+      .footer-kolom h3 {
+        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+      }
+      .footer-kolom ul {
+        list-style: none;
+      }
+      .footer-kolom li {
+        margin-bottom: 0.8rem;
+      }
+      .footer-kolom a:hover {
+        color: var(--biru-muda);
+      }
+      .hak-cipta {
+        text-align: center;
+        padding-top: 2rem;
+        margin-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0.8;
+      }
+
+      /* ========== ANIMASI UNIK ========== */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animasi {
+        animation: slideInUp 0.8s ease forwards;
+        opacity: 0;
+      }
+      .animasi.delay-1 {
+        animation-delay: 0.1s;
+      }
+      .animasi.delay-2 {
+        animation-delay: 0.2s;
+      }
+      .animasi.delay-3 {
+        animation-delay: 0.3s;
+      }
+
+      /* ========== RESPONSIF ========== */
+      @media (max-width: 900px) {
+        .hero,
+        article.tentang {
+          grid-template-columns: 1fr;
+        }
+        .fakta {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .slot-gambar.utama {
+          grid-column: span 2;
+          grid-row: span 1;
+          height: 250px;
+        }
+        .footer-content {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero-text h1 {
+          font-size: 2.2rem;
+        }
+        nav ul {
+          gap: 1rem;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .slot-gambar.utama {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER SEMANTIK -->
+    <header>
+      <div class="container header-content">
+        <div class="logo">
+          <div class="logo-icon">S</div>
+          <span>Surakarta</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#destinasi">Destinasi</a></li>
+            <li><a href="#budaya">Budaya</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO SECTION -->
+      <section id="beranda" class="container">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Menjelajahi Pesona Kota Solo</h1>
+            <p>
+              Surakarta (Solo) adalah jantung budaya Jawa di Jawa Tengah.
+              Temukan warisan sejarah, kuliner lezat, dan keindahan alam yang
+              memikat di kota ini.
+            </p>
+            <a href="#destinasi" class="btn btn-primary">Jelajahi Destinasi</a>
+          </div>
+          <div class="hero-image" aria-label="Gambar utama Kota Solo">
+            <!-- TANDA: area gambar utama -->
+            [GAMBAR UTAMA - PANORAMA KOTA SOLO]
+          </div>
+        </div>
+      </section>
+
+      <!-- TENTANG KOTA (ARTICLE SEMANTIK) -->
+      <section id="tentang" class="container">
+        <div class="section-header">
+          <h2>Profil Kota Solo</h2>
+          <p>
+            Sejarah singkat, karakteristik unik, dan fakta menarik tentang
+            Surakarta.
+          </p>
+        </div>
+        <article class="tentang">
+          <div class="foto-tentang" aria-hidden>
+            <!-- TANDA: area gambar profil -->
+            [GAMBAR - PANORAMA KOTA SOLO]
+          </div>
+          <div class="konten-tentang">
+            <h3>Kota Warisan Budaya Jawa</h3>
+            <p>
+              Solo memiliki dua keraton utama yang masih aktif: Keraton
+              Kasunanan dan Pura Mangkunegaran. Kota ini dikenal sebagai pusat
+              batik tulis, wayang kulit, dan tari klasik Jawa.
+            </p>
+            <p>
+              Dengan keramahan masyarakatnya dan biaya hidup yang terjangkau,
+              Solo menjadi destinasi favorit bagi wisatawan budaya dari seluruh
+              dunia.
+            </p>
+            <div class="fakta">
+              <div class="kartu-fakta animasi">
+                <h4>500+</h4>
+                <p>Tahun Sejarah</p>
+              </div>
+              <div class="kartu-fakta animasi delay-1">
+                <h4>50+</h4>
+                <p>Destinasi Wisata</p>
+              </div>
+              <div class="kartu-fakta animasi delay-2">
+                <h4>100+</h4>
+                <p>Kuliner Khas</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- DESTINASI -->
+      <section id="destinasi" class="container">
+        <div class="section-header">
+          <h2>Destinasi Populer</h2>
+          <p>Tempat-tempat menarik yang wajib dikunjungi di Kota Solo.</p>
+        </div>
+        <div class="grid-destinasi">
+          <div class="kartu-destinasi animasi">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Keraton Kasunanan</h3>
+              <p>
+                Istana kerajaan yang masih berfungsi dengan koleksi pusaka
+                bersejarah.
+              </p>
+            </div>
+          </div>
+          <div class="kartu-destinasi animasi delay-1">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Pura Mangkunegaran</h3>
+              <p>
+                Istana dengan arsitektur Jawa klasik dan museum seni
+                tradisional.
+              </p>
+            </div>
+          </div>
+          <div class="kartu-destinasi animasi delay-2">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Pasar Klewer</h3>
+              <p>
+                Pusat perdagangan batik terbesar di Solo dengan ribuan motif.
+              </p>
+            </div>
+          </div>
+          <div class="kartu-destinasi animasi delay-3">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Taman Balekambang</h3>
+              <p>
+                Taman rekreasi dengan danau buatan dan panggung pertunjukan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUDAYA -->
+      <section id="budaya" class="container">
+        <div class="section-header">
+          <h2>Warisan Budaya Solo</h2>
+          <p>Seni, tradisi, dan kekayaan budaya yang lestari di Kota Solo.</p>
+        </div>
+        <div class="grid-destinasi">
+          <div class="kartu-destinasi animasi">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR - WAYANG]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Wayang Kulit</h3>
+              <p>
+                Pertunjukan tradisional warisan UNESCO dengan dalang terkenal.
+              </p>
+            </div>
+          </div>
+          <div class="kartu-destinasi animasi delay-1">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR - TARI]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Tari Klasik</h3>
+              <p>
+                Bedhaya, Srimpi, dan Gambyong sebagai tarian sakral dan hiburan.
+              </p>
+            </div>
+          </div>
+          <div class="kartu-destinasi animasi delay-2">
+            <div class="gambar-destinasi" aria-hidden>[GAMBAR - BATIK]</div>
+            <div class="deskripsi-destinasi">
+              <h3>Batik Solo</h3>
+              <p>
+                Motif khas seperti Sidomukti dan Truntum dengan teknik tulis
+                tradisional.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASIDE INFORMASI PRAKTIS -->
+      <aside class="informasi container">
+        <div class="section-header" style="margin-bottom: 2rem; color: white">
+          <h2 style="color: white">Informasi Praktis</h2>
+          <p style="color: rgba(255, 255, 255, 0.9)">
+            Panduan singkat untuk perencanaan kunjungan Anda.
+          </p>
+        </div>
+        <div class="konten-informasi">
+          <div class="item-info">
+            <h3>Lokasi & Transportasi</h3>
+            <p>
+              Bandara Adi Soemarmo (12 km), Stasiun Solo Balapan, dan terminal
+              Tirtonadi.
+            </p>
+          </div>
+          <div class="item-info">
+            <h3>Cuaca & Waktu Terbaik</h3>
+            <p>
+              Suhu 26-32°C. Kunjungi April-Oktober (musim kemarau) untuk
+              kenyamanan maksimal.
+            </p>
+          </div>
+          <div class="item-info">
+            <h3>Akomodasi</h3>
+            <p>
+              Hotel berbintang hingga homestay terjangkau mulai dari Rp
+              150.000/malam.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- GALLERY -->
+      <section id="galeri" class="container">
+        <div class="section-header">
+          <h2>Galeri Kota Solo</h2>
+          <p>Koleksi visual keindahan Kota Solo dari berbagai sudut pandang.</p>
+        </div>
+        <div class="gallery">
+          <div class="slot-gambar utama animasi" aria-hidden>
+            [GAMBAR - PANORAMA UDARA KOTA SOLO]
+          </div>
+          <div class="slot-gambar animasi delay-1" aria-hidden>[GAMBAR]</div>
+          <div class="slot-gambar animasi delay-2" aria-hidden>[GAMBAR]</div>
+          <div class="slot-gambar animasi delay-3" aria-hidden>[GAMBAR]</div>
+          <div class="slot-gambar animasi" aria-hidden>[GAMBAR]</div>
+          <div class="slot-gambar animasi delay-1" aria-hidden>[GAMBAR]</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER SEMANTIK -->
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-kolom">
+          <h3>Surakarta (Solo)</h3>
+          <p>
+            Pusat kebudayaan Jawa yang memadukan warisan sejarah dengan
+            kehidupan modern. Mari jelajahi keindahan dan kekayaan budaya Kota
+            Solo.
+          </p>
+        </div>
+        <div class="footer-kolom">
+          <h3>Navigasi</h3>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#destinasi">Destinasi</a></li>
+            <li><a href="#budaya">Budaya</a></li>
+          </ul>
+        </div>
+        <div class="footer-kolom">
+          <h3>Kontak</h3>
+          <ul>
+            <li>📧 info@solo.go.id</li>
+            <li>📞 (0271) 123456</li>
+            <li>📍 Surakarta, Jawa Tengah</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hak-cipta container">
+        <p>&copy; 2025 Surakarta. Semua hak cipta dilindungi.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Animasi sederhana saat scroll
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.animationPlayState = "running";
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".animasi").forEach((el) => {
+          el.style.animationPlayState = "paused";
+          observer.observe(el);
+        });
+
+        // Pesan konsol ramah
+        console.log(
+          "%cSelamat datang di halaman resmi Kota Solo!",
+          "color: #1a659e; font-size: 18px; font-weight: bold;"
+        );
+      });
+    </script>
+  </body>
+</html>
