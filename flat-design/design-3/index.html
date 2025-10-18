@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo - Jantung Budaya Jawa Tengah</title>
+    <meta name="description" content="Temukan keindahan Kota Solo (Surakarta), pusat budaya Jawa di Jawa Tengah dengan warisan sejarah, kuliner tradisional, dan destinasi wisata menarik.">
+    <meta property="og:title" content="Solo - Kota Budaya Jawa Tengah">
+    <meta property="og:description" content="Destinasi wisata budaya terbaik di Indonesia">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           CSS VARIABLES - YELLOW THEME
+           ======================================== */
+        :root {
+            /* Yellow Color Palette */
+            --yellow-primary: #eab308;
+            --yellow-secondary: #ca8a04;
+            --yellow-light: #facc15;
+            --yellow-lighter: #fef08a;
+            --yellow-dark: #a16207;
+            --yellow-darker: #854d0e;
+            
+            /* Neutral Colors */
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            /* Spacing System */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+            
+            /* Typography */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            --font-size-5xl: 3rem;
+            --font-size-6xl: 3.75rem;
+            
+            /* Border Radius */
+            --rounded-sm: 0.125rem;
+            --rounded: 0.25rem;
+            --rounded-md: 0.375rem;
+            --rounded-lg: 0.5rem;
+            --rounded-xl: 0.75rem;
+            --rounded-2xl: 1rem;
+            --rounded-3xl: 1.5rem;
+            --rounded-full: 9999px;
+            
+            /* Shadows */
+            --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 10px 20px -3px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 20px 30px -5px rgba(0, 0, 0, 0.25);
+            
+            /* Transitions */
+            --transition-fast: 150ms ease-in-out;
+            --transition-base: 250ms ease-in-out;
+            --transition-slow: 400ms ease-in-out;
+        }
+        
+        /* ========================================
+           RESET & BASE STYLES
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--gray-800);
+            background-color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+        
+        ul, ol {
+            list-style: none;
+        }
+        
+        /* ========================================
+           UTILITY CLASSES
+           ======================================== */
+        .container {
+            max-width: 1320px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: var(--space-8);
+            padding-right: var(--space-8);
+        }
+        
+        .image-placeholder {
+            background-color: var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            text-align: center;
+            padding: var(--space-6);
+            border-radius: var(--rounded-lg);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ========================================
+           HEADER & NAVIGATION
+           ======================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-base);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            color: var(--yellow-primary);
+        }
+        
+        .logo-icon {
+            font-size: var(--font-size-4xl);
+        }
+        
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: var(--space-10);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--gray-700);
+            padding: var(--space-3) var(--space-5);
+            position: relative;
+            transition: var(--transition-fast);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 80%;
+            height: 3px;
+            background-color: var(--yellow-primary);
+            transition: transform var(--transition-base);
+            border-radius: var(--rounded-full);
+        }
+        
+        .nav-link:hover {
+            color: var(--yellow-primary);
+        }
+        
+        .nav-link:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            padding: var(--space-3);
+        }
+        
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: var(--yellow-primary);
+            border-radius: var(--rounded-full);
+            transition: var(--transition-base);
+        }
+        
+        .hamburger.open .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translateY(9px);
+        }
+        
+        .hamburger.open .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.open .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translateY(-9px);
+        }
+        
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero-banner {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--yellow-primary) 0%, var(--yellow-secondary) 100%);
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 15% 30%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: var(--space-24) 0;
+        }
+        
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-20);
+            align-items: center;
+        }
+        
+        .hero-text-content {
+            color: var(--white);
+        }
+        
+        .hero-title {
+            font-size: var(--font-size-6xl);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: var(--space-6);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hero-subtitle {
+            font-size: var(--font-size-2xl);
+            font-weight: 300;
+            margin-bottom: var(--space-10);
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: var(--space-6);
+            flex-wrap: wrap;
+        }
+        
+        .hero-visual-content {
+            position: relative;
+        }
+        
+        .hero-image-frame {
+            border-radius: var(--rounded-3xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-2xl);
+            height: 500px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-5) var(--space-10);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            border-radius: var(--rounded-full);
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--yellow-primary);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--yellow-primary);
+        }
+        
+        /* ========================================
+           SECTION STYLES
+           ======================================== */
+        .section {
+            padding: var(--space-24) 0;
+        }
+        
+        .section-alternate {
+            background-color: var(--gray-50);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-16);
+        }
+        
+        .section-tag {
+            display: inline-block;
+            padding: var(--space-3) var(--space-6);
+            background-color: var(--yellow-lighter);
+            color: var(--yellow-darker);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            border-radius: var(--rounded-full);
+            margin-bottom: var(--space-5);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        
+        .section-title {
+            font-size: var(--font-size-5xl);
+            font-weight: 800;
+            color: var(--yellow-primary);
+            margin-bottom: var(--space-5);
+            line-height: 1.2;
+        }
+        
+        .section-description {
+            font-size: var(--font-size-xl);
+            color: var(--gray-600);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* ========================================
+           ABOUT SECTION
+           ======================================== */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+            align-items: center;
+        }
+        
+        .about-visual-element {
+            flex: 1;
+        }
+        
+        .about-image-container {
+            border-radius: var(--rounded-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            height: 500px;
+        }
+        
+        .about-text-element {
+            flex: 1;
+        }
+        
+        .about-heading {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            color: var(--yellow-primary);
+            margin-bottom: var(--space-8);
+        }
+        
+        .about-paragraph {
+            font-size: var(--font-size-lg);
+            color: var(--gray-700);
+            margin-bottom: var(--space-6);
+            line-height: 1.8;
+        }
+        
+        .about-facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+            margin-top: var(--space-10);
+        }
+        
+        .fact-card {
+            text-align: center;
+            padding: var(--space-6);
+            background-color: var(--white);
+            border-radius: var(--rounded-xl);
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--yellow-primary);
+        }
+        
+        .fact-number {
+            font-size: var(--font-size-4xl);
+            font-weight: 800;
+            color: var(--yellow-primary);
+            display: block;
+            margin-bottom: var(--space-3);
+        }
+        
+        .fact-label {
+            font-size: var(--font-size-base);
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        /* ========================================
+           ATTRACTIONS SECTION
+           ======================================== */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-10);
+            margin-top: var(--space-14);
+        }
+        
+        .attraction-card {
+            background-color: var(--white);
+            border-radius: var(--rounded-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-base);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .attraction-image {
+            height: 280px;
+        }
+        
+        .attraction-body {
+            padding: var(--space-8);
+        }
+        
+        .attraction-name {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--yellow-primary);
+            margin-bottom: var(--space-4);
+        }
+        
+        .attraction-text {
+            font-size: var(--font-size-base);
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+        
+        /* ========================================
+           HERITAGE SECTION
+           ======================================== */
+        .heritage-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-20);
+        }
+        
+        .heritage-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+            align-items: center;
+        }
+        
+        .heritage-block:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .heritage-block:nth-child(even) .heritage-visual-element {
+            order: 2;
+        }
+        
+        .heritage-block:nth-child(even) .heritage-text-element {
+            order: 1;
+        }
+        
+        .heritage-visual-element {
+            flex: 1;
+        }
+        
+        .heritage-image-container {
+            border-radius: var(--rounded-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            height: 420px;
+        }
+        
+        .heritage-text-element {
+            flex: 1;
+        }
+        
+        .heritage-heading {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            color: var(--yellow-primary);
+            margin-bottom: var(--space-6);
+        }
+        
+        .heritage-paragraph {
+            font-size: var(--font-size-lg);
+            color: var(--gray-700);
+            margin-bottom: var(--space-5);
+            line-height: 1.8;
+        }
+        
+        .heritage-features {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+        }
+        
+        .heritage-feature {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            background-color: var(--white);
+            border-radius: var(--rounded-xl);
+            border-left: 5px solid var(--yellow-primary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .heritage-icon {
+            font-size: var(--font-size-3xl);
+        }
+        
+        .heritage-feature-text {
+            font-size: var(--font-size-lg);
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        
+        /* ========================================
+           GASTRONOMY SECTION
+           ======================================== */
+        .gastronomy-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-8);
+            margin-top: var(--space-14);
+        }
+        
+        .gastronomy-item {
+            background-color: var(--white);
+            border-radius: var(--rounded-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .gastronomy-item:hover {
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-6px);
+        }
+        
+        .gastronomy-image {
+            height: 220px;
+        }
+        
+        .gastronomy-label {
+            padding: var(--space-5);
+            text-align: center;
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--yellow-primary);
+        }
+        
+        /* ========================================
+           INFO SIDEBAR
+           ======================================== */
+        .info-section {
+            background: linear-gradient(135deg, var(--yellow-lighter) 0%, var(--yellow-light) 100%);
+            padding: var(--space-24) 0;
+        }
+        
+        .info-wrapper {
+            background-color: var(--white);
+            border-radius: var(--rounded-3xl);
+            padding: var(--space-14);
+            box-shadow: var(--shadow-2xl);
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        
+        .info-heading {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            color: var(--yellow-primary);
+            margin-bottom: var(--space-10);
+            text-align: center;
+        }
+        
+        .info-layout {
+            display: grid;
+            gap: var(--space-8);
+        }
+        
+        .info-item {
+            display: flex;
+            gap: var(--space-6);
+            padding: var(--space-6);
+            background-color: var(--gray-50);
+            border-radius: var(--rounded-xl);
+            border-left: 6px solid var(--yellow-primary);
+        }
+        
+        .info-emoji {
+            font-size: var(--font-size-4xl);
+            flex-shrink: 0;
+        }
+        
+        .info-details h4 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--yellow-primary);
+            margin-bottom: var(--space-3);
+        }
+        
+        .info-details p {
+            font-size: var(--font-size-lg);
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+        
+        /* ========================================
+           GALLERY SECTION
+           ======================================== */
+        .gallery-layout {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-5);
+            margin-top: var(--space-14);
+        }
+        
+        .gallery-frame {
+            border-radius: var(--rounded-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            height: 280px;
+        }
+        
+        .gallery-frame:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .gallery-frame:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+            height: auto;
+        }
+        
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            background-color: var(--yellow-darker);
+            color: var(--white);
+            padding: var(--space-18) 0 var(--space-10);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr 1fr 1fr;
+            gap: var(--space-14);
+            margin-bottom: var(--space-14);
+        }
+        
+        .footer-about h3 {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-5);
+        }
+        
+        .footer-about p {
+            font-size: var(--font-size-lg);
+            line-height: 1.7;
+            opacity: 0.9;
+            margin-bottom: var(--space-7);
+        }
+        
+        .social-media {
+            display: flex;
+            gap: var(--space-5);
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.12);
+            border-radius: var(--rounded-full);
+            font-size: var(--font-size-2xl);
+            transition: var(--transition-base);
+        }
+        
+        .social-link:hover {
+            background-color: var(--yellow-light);
+            transform: translateY(-4px);
+            color: var(--yellow-darker);
+        }
+        
+        .footer-column h4 {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-6);
+        }
+        
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+        
+        .footer-link-item {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+            transition: var(--transition-fast);
+        }
+        
+        .footer-link-item:hover {
+            opacity: 1;
+            color: var(--yellow-light);
+            padding-left: var(--space-3);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-10);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: var(--font-size-base);
+            opacity: 0.8;
+        }
+        
+        /* ========================================
+           RESPONSIVE DESIGN
+           ======================================== */
+        @media (max-width: 1150px) {
+            .hero-layout,
+            .about-layout,
+            .heritage-block {
+                grid-template-columns: 1fr;
+            }
+            
+            .heritage-block:nth-child(even) .heritage-visual-element,
+            .heritage-block:nth-child(even) .heritage-text-element {
+                order: initial;
+            }
+            
+            .attractions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 820px) {
+            .navigation {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background-color: var(--white);
+                padding: var(--space-8);
+                box-shadow: var(--shadow-xl);
+                transform: translateX(-100%);
+                transition: transform var(--transition-base);
+                gap: var(--space-6);
+            }
+            
+            .navigation.open {
+                transform: translateX(0);
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-title {
+                font-size: var(--font-size-5xl);
+            }
+            
+            .section-title {
+                font-size: var(--font-size-4xl);
+            }
+            
+            .attractions-grid,
+            .gastronomy-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-facts {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-frame:nth-child(1) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 520px) {
+            .container {
+                padding-left: var(--space-6);
+                padding-right: var(--space-6);
+            }
+            
+            .hero-title {
+                font-size: var(--font-size-4xl);
+            }
+            
+            .hero-subtitle {
+                font-size: var(--font-size-lg);
+            }
+            
+            .section {
+                padding: var(--space-18) 0;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🏯</span>
+                    <span>SURAKARTA</span>
+                </div>
+                <nav class="navigation" id="mainNav">
+                    <a href="#home" class="nav-link">Beranda</a>
+                    <a href="#about" class="nav-link">Tentang</a>
+                    <a href="#attractions" class="nav-link">Destinasi</a>
+                    <a href="#heritage" class="nav-link">Budaya</a>
+                    <a href="#gastronomy" class="nav-link">Kuliner</a>
+                    <a href="#gallery" class="nav-link">Galeri</a>
+                </nav>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-banner" id="home">
+            <div class="container hero-content">
+                <div class="hero-layout">
+                    <div class="hero-text-content fade-in">
+                        <h1 class="hero-title">Jelajahi Kota Solo</h1>
+                        <p class="hero-subtitle">
+                            Pusat Budaya Jawa - Kota dengan Warisan Sejarah, Tradisi Luhur, dan Keramahan yang Legendaris
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#attractions" class="btn btn-primary">Temukan Destinasi</a>
+                            <a href="#heritage" class="btn btn-secondary">Pelajari Budaya</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual-content fade-in">
+                        <div class="hero-image-frame image-placeholder">
+                            [GAMBAR UTAMA - Landmark Ikonik Kota Solo]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="section" id="about">
+            <article class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tag">Profil Kota</span>
+                    <h2 class="section-title">Mengenal Surakarta</h2>
+                    <p class="section-description">
+                        Surakarta atau Solo adalah kota bersejarah di Jawa Tengah yang menjadi pusat kebudayaan Jawa
+                    </p>
+                </div>
+                <div class="about-layout">
+                    <div class="about-visual-element fade-in">
+                        <div class="about-image-container image-placeholder">
+                            [GAMBAR - Panorama Kota Solo]
+                        </div>
+                    </div>
+                    <div class="about-text-element fade-in">
+                        <h3 class="about-heading">Kota Warisan dengan Jiwa Modern</h3>
+                        <p class="about-paragraph">
+                            Solo merupakan salah satu kota tertua di Indonesia yang masih mempertahankan nilai-nilai tradisional Jawa. Dengan dua keraton yang masih berdiri kokoh, Solo menjadi pusat kebudayaan Jawa yang autentik dan memikat.
+                        </p>
+                        <p class="about-paragraph">
+                            Kota ini terkenal dengan keramahannya, kuliner yang menggugah selera, batik yang indah, dan berbagai destinasi wisata yang menarik. Solo juga dikenal sebagai kota yang nyaman untuk ditinggali dengan biaya hidup yang terjangkau.
+                        </p>
+                        <p class="about-paragraph">
+                            Dengan perkembangan infrastruktur yang pesat, Solo kini menjadi destinasi wisata favorit yang memadukan pesona masa lalu dengan kenyamanan modern.
+                        </p>
+                        <div class="about-facts">
+                            <div class="fact-card">
+                                <span class="fact-number">500+</span>
+                                <span class="fact-label">Tahun Sejarah</span>
+                            </div>
+                            <div class="fact-card">
+                                <span class="fact-number">50+</span>
+                                <span class="fact-label">Destinasi Wisata</span>
+                            </div>
+                            <div class="fact-card">
+                                <span class="fact-number">100+</span>
+                                <span class="fact-label">Kuliner Khas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ATTRACTIONS SECTION -->
+        <section class="section section-alternate" id="attractions">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tag">Wisata</span>
+                    <h2 class="section-title">Destinasi Populer</h2>
+                    <p class="section-description">
+                        Jelajahi berbagai tempat menarik di Solo yang wajib Anda kunjungi
+                    </p>
+                </div>
+                <div class="attractions-grid">
+                    <article class="attraction-card fade-in">
+                        <div class="attraction-image image-placeholder">
+                            [GAMBAR - Keraton Kasunanan Surakarta]
+                        </div>
+                        <div class="attraction-body">
+                            <h3 class="attraction-name">Keraton Kasunanan</h3>
+                            <p class="attraction-text">
+                                Istana kerajaan yang masih berfungsi hingga kini, menyimpan berbagai koleksi pusaka dan artefak bersejarah yang sangat berharga.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card fade-in">
+                        <div class="attraction-image image-placeholder">
+                            [GAMBAR - Pura Mangkunegaran]
+                        </div>
+                        <div class="attraction-body">
+                            <h3 class="attraction-name">Pura Mangkunegaran</h3>
+                            <p class="attraction-text">
+                                Istana dengan arsitektur Jawa yang memukau dan museum yang menyimpan koleksi seni tradisional yang indah.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card fade-in">
+                        <div class="attraction-image image-placeholder">
+                            [GAMBAR - Pasar Klewer]
+                        </div>
+                        <div class="attraction-body">
+                            <h3 class="attraction-name">Pasar Klewer</h3>
+                            <p class="attraction-text">
+                                Pusat perdagangan batik terbesar di Solo dengan ribuan motif dan kualitas terbaik yang bisa Anda temukan.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card fade-in">
+                        <div class="attraction-image image-placeholder">
+                            [GAMBAR - Taman Balekambang]
+                        </div>
+                        <div class="attraction-body">
+                            <h3 class="attraction-name">Taman Balekambang</h3>
+                            <p class="attraction-text">
+                                Taman rekreasi dengan danau buatan yang indah, cocok untuk bersantai bersama keluarga di akhir pekan.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card fade-in">
+                        <div class="attraction-image image-placeholder">
+                            [GAMBAR - Museum Radya Pustaka]
+                        </div>
+                        <div class="attraction-body">
+                            <h3 class="attraction-name">Museum Radya Pustaka</h3>
+                            <p class="attraction-text">
+                                Museum tertua di Indonesia yang menyimpan koleksi naskah kuno dan benda bersejarah yang sangat langka.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="attraction-card fade-in">
+                        <div class="attraction-image image-placeholder">
+                            [GAMBAR - Kampung Batik Laweyan]
+                        </div>
+                        <div class="attraction-body">
+                            <h3 class="attraction-name">Kampung Batik Laweyan</h3>
+                            <p class="attraction-text">
+                                Kawasan wisata batik dengan rumah-rumah kuno yang masih memproduksi batik secara tradisional turun-temurun.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- HERITAGE SECTION -->
+        <section class="section" id="heritage">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tag">Budaya</span>
+                    <h2 class="section-title">Kekayaan Budaya Jawa</h2>
+                    <p class="section-description">
+                        Solo adalah jantung kebudayaan Jawa yang masih lestari hingga kini
+                    </p>
+                </div>
+                <div class="heritage-container">
+                    <article class="heritage-block">
+                        <div class="heritage-visual-element fade-in">
+                            <div class="heritage-image-container image-placeholder">
+                                [GAMBAR - Pertunjukan Wayang Kulit]
+                            </div>
+                        </div>
+                        <div class="heritage-text-element fade-in">
+                            <h3 class="heritage-heading">Seni Wayang Kulit</h3>
+                            <p class="heritage-paragraph">
+                                Wayang kulit adalah warisan budaya tak benda UNESCO yang masih sangat populer di Solo. Pertunjukan wayang kulit dapat disaksikan di berbagai tempat, terutama di keraton dan pendopo-pendopo.
+                            </p>
+                            <p class="heritage-paragraph">
+                                Dalang-dalang terkenal dari Solo telah membawa seni wayang ke tingkat internasional, mempertahankan tradisi sambil mengadaptasi cerita modern yang relevan.
+                            </p>
+                            <div class="heritage-features">
+                                <div class="heritage-feature">
+                                    <span class="heritage-icon">🎭</span>
+                                    <span class="heritage-feature-text">Pertunjukan Rutin di Keraton</span>
+                                </div>
+                                <div class="heritage-feature">
+                                    <span class="heritage-icon">🏆</span>
+                                    <span class="heritage-feature-text">Warisan UNESCO</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="heritage-block">
+                        <div class="heritage-visual-element fade-in">
+                            <div class="heritage-image-container image-placeholder">
+                                [GAMBAR - Tari Klasik Jawa]
+                            </div>
+                        </div>
+                        <div class="heritage-text-element fade-in">
+                            <h3 class="heritage-heading">Tari Klasik Jawa</h3>
+                            <p class="heritage-paragraph">
+                                Solo adalah pusat pembelajaran tari klasik Jawa seperti Tari Bedhaya, Srimpi, dan Gambyong. Gerakan yang halus dan penuh makna filosofis menjadi ciri khas tarian Solo.
+                            </p>
+                            <p class="heritage-paragraph">
+                                Berbagai sanggar tari di Solo masih aktif mengajarkan tarian tradisional kepada generasi muda untuk melestarikan warisan budaya yang adiluhung.
+                            </p>
+                            <div class="heritage-features">
+                                <div class="heritage-feature">
+                                    <span class="heritage-icon">💃</span>
+                                    <span class="heritage-feature-text">Sanggar Tari Tradisional</span>
+                                </div>
+                                <div class="heritage-feature">
+                                    <span class="heritage-icon">📚</span>
+                                    <span class="heritage-feature-text">Pusat Pembelajaran Tari</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="heritage-block">
+                        <div class="heritage-visual-element fade-in">
+                            <div class="heritage-image-container image-placeholder">
+                                [GAMBAR - Batik Khas Solo]
+                            </div>
+                        </div>
+                        <div class="heritage-text-element fade-in">
+                            <h3 class="heritage-heading">Batik Khas Solo</h3>
+                            <p class="heritage-paragraph">
+                                Batik Solo memiliki karakteristik motif yang lebih halus dan didominasi warna cokelat soga. Motif-motif seperti Sidomukti, Sidoluhur, dan Truntum menjadi ikon batik Solo.
+                            </p>
+                            <p class="heritage-paragraph">
+                                Proses pembuatan batik tulis yang memakan waktu berbulan-bulan menunjukkan dedikasi tinggi para pengrajin dalam melestarikan seni batik yang telah diakui UNESCO.
+                            </p>
+                            <div class="heritage-features">
+                                <div class="heritage-feature">
+                                    <span class="heritage-icon">🎨</span>
+                                    <span class="heritage-feature-text">Motif Khas Solo</span>
+                                </div>
+                                <div class="heritage-feature">
+                                    <span class="heritage-icon">✋</span>
+                                    <span class="heritage-feature-text">Batik Tulis Tradisional</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- GASTRONOMY SECTION -->
+        <section class="section section-alternate" id="gastronomy">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tag">Kuliner</span>
+                    <h2 class="section-title">Kuliner Khas Solo</h2>
+                    <p class="section-description">
+                        Nikmati kelezatan kuliner tradisional yang menggugah selera
+                    </p>
+                </div>
+                <div class="gastronomy-showcase">
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Nasi Liwet Solo]
+                        </div>
+                        <div class="gastronomy-label">Nasi Liwet</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Sate Buntel]
+                        </div>
+                        <div class="gastronomy-label">Sate Buntel</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Serabi Notosuman]
+                        </div>
+                        <div class="gastronomy-label">Serabi Notosuman</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Timlo Solo]
+                        </div>
+                        <div class="gastronomy-label">Timlo Solo</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Tengkleng Kambing]
+                        </div>
+                        <div class="gastronomy-label">Tengkleng</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Cabuk Rambak]
+                        </div>
+                        <div class="gastronomy-label">Cabuk Rambak</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Selat Solo]
+                        </div>
+                        <div class="gastronomy-label">Selat Solo</div>
+                    </article>
+
+                    <article class="gastronomy-item fade-in">
+                        <div class="gastronomy-image image-placeholder">
+                            [IMG - Intip Goreng]
+                        </div>
+                        <div class="gastronomy-label">Intip</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFO SIDEBAR -->
+        <aside class="info-section">
+            <div class="container">
+                <div class="info-wrapper fade-in">
+                    <h3 class="info-heading">Informasi Penting Kota Solo</h3>
+                    <div class="info-layout">
+                        <div class="info-item">
+                            <span class="info-emoji">📍</span>
+                            <div class="info-details">
+                                <h4>Lokasi Geografis</h4>
+                                <p>
+                                    Surakarta terletak di Provinsi Jawa Tengah, Indonesia. Berbatasan dengan Kabupaten Karanganyar, Boyolali, Sukoharjo, dan Wonogiri. Posisi strategis di jalur utama Jawa.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-emoji">🌡️</span>
+                            <div class="info-details">
+                                <h4>Iklim & Cuaca</h4>
+                                <p>
+                                    Iklim tropis dengan suhu rata-rata 26-32°C sepanjang tahun. Waktu terbaik berkunjung adalah April-Oktober (musim kemarau) untuk kenyamanan maksimal.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-emoji">✈️</span>
+                            <div class="info-details">
+                                <h4>Akses Transportasi</h4>
+                                <p>
+                                    Bandara Adi Soemarmo (12 km dari pusat kota), Stasiun Solo Balapan, Terminal Tirtonadi. Tersedia transportasi online, angkutan umum, dan bus wisata.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-emoji">🏨</span>
+                            <div class="info-details">
+                                <h4>Akomodasi</h4>
+                                <p>
+                                    Tersedia berbagai pilihan penginapan dari hotel berbintang hingga homestay dengan harga terjangkau mulai dari Rp 100.000/malam. Booking online tersedia.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- GALLERY SECTION -->
+        <section class="section" id="gallery">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tag">Galeri</span>
+                    <h2 class="section-title">Galeri Foto Kota Solo</h2>
+                    <p class="section-description">
+                        Lihat keindahan Kota Solo melalui lensa kamera
+                    </p>
+                </div>
+                <div class="gallery-layout">
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR BESAR - Panorama Kota Solo dari Udara]
+                    </div>
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR - Arsitektur Tradisional]
+                    </div>
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR - Pertunjukan Budaya]
+                    </div>
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR - Kuliner Tradisional]
+                    </div>
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR - Festival Tahunan]
+                    </div>
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR - Suasana Malam]
+                    </div>
+                    <div class="gallery-frame image-placeholder fade-in">
+                        [GAMBAR - Pasar Tradisional]
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>🏯 Surakarta</h3>
+                    <p>
+                        Pusat Budaya Jawa - Kota yang memadukan warisan sejarah dengan kehidupan modern. Mari jelajahi keindahan dan kekayaan budaya Solo bersama kami.
+                    </p>
+                    <div class="social-media">
+                        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+                        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="social-link" aria-label="YouTube">📹</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Navigasi</h4>
+                    <div class="footer-links-list">
+                        <a href="#home" class="footer-link-item">Beranda</a>
+                        <a href="#about" class="footer-link-item">Tentang</a>
+                        <a href="#attractions" class="footer-link-item">Destinasi</a>
+                        <a href="#heritage" class="footer-link-item">Budaya</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Informasi</h4>
+                    <div class="footer-links-list">
+                        <a href="#" class="footer-link-item">Peta Wisata</a>
+                        <a href="#" class="footer-link-item">Panduan Wisata</a>
+                        <a href="#" class="footer-link-item">Event & Festival</a>
+                        <a href="#" class="footer-link-item">Kontak Kami</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Kontak</h4>
+                    <div class="footer-links-list">
+                        <span class="footer-link-item">📧 info@surakarta.id</span>
+                        <span class="footer-link-item">📞 (0271) 987654</span>
+                        <span class="footer-link-item">📍 Surakarta, Jawa Tengah</span>
+                        <span class="footer-link-item">🕐 Senin - Jumat, 08:00 - 17:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Surakarta. Website Informasi Pariwisata. Dibuat dengan ❤️ untuk Solo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // MOBILE MENU TOGGLE
+        // ==========================================
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mainNavigation = document.getElementById('mainNav');
+
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('open');
+            mainNavigation.classList.toggle('open');
+        });
+
+        // Close menu when clicking nav item
+        document.querySelectorAll('.nav-link').forEach(item => {
+            item.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('open');
+                mainNavigation.classList.remove('open');
+            });
+        });
+
+        // ==========================================
+        // HEADER SCROLL EFFECT
+        // ==========================================
+        const mainHeader = document.getElementById('mainHeader');
+        let prevScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 85) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+            
+            prevScroll = currentScroll;
+        });
+
+        // ==========================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = 80;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==========================================
+        // INTERSECTION OBSERVER FOR ANIMATIONS
+        // ==========================================
+        const observerConfig = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const animationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerConfig);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            animationObserver.observe(element);
+        });
+
+        // ==========================================
+        // CONSOLE MESSAGE
+        // ==========================================
+        console.log('%c🏯 Selamat Datang di Website Surakarta! 🏯', 'color: #eab308; font-size: 24px; font-weight: bold;');
+        console.log('%cTemukan keindahan dan budaya Kota Solo', 'color: #facc15; font-size: 16px;');
+        console.log('%c✨ Website ini dibuat dengan penuh dedikasi untuk mempromosikan Kota Solo', 'color: #ca8a04; font-size: 14px;');
+
+        // ==========================================
+        // PAGE LOAD INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ Website Surakarta berhasil dimuat!');
+            
+            // Trigger animation for elements in viewport on load
+            const elementsInView = document.querySelectorAll('.fade-in');
+            elementsInView.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    element.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
